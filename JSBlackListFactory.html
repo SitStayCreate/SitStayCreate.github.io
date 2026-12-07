@@ -1,0 +1,106 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>SSC - Home</title>
+    
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="./css/style.css">
+        <link rel="stylesheet" href="./css/curtain_menu.css">
+    </head>
+    <body>
+        <nav>
+            <ul class="nav-bar" id="list-container">
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-logo" href="/">SitStayCreate</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="BotSwatter.html">BotSwatter</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="JSBlackListFactory.html">JSBlackListFactory</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="FlaskDemo.html">FlaskDemo</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="RequireJS.html">RequireJS</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="Copy-Right.html">Copy-Right</a>
+                </li>
+            </ul>
+            <ul class="nav-bar" id="button-container">
+                    <li class="nav-bar-list-item">
+                        <canvas id="myCanvas" class="hamburger-button">
+                        </canvas>
+                    </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-logo" href="/">SitStayCreate</a>
+                </li>
+            </ul>
+        </nav>
+        <div id="curtain-menu" class="overlay">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <div class="overlay-content">
+                <a class="nav-bar-drop-down-menu-item" href="JSBlackListFactory.html">JSBlackListFactory</a>
+                <a class="nav-bar-drop-down-menu-item" href="Copy-Right.html">Copy-Right</a>
+                <a class="nav-bar-drop-down-menu-item" href="FlaskDemo.html">FlaskDemo</a>
+                <a class="nav-bar-drop-down-menu-item" href="RequireJS.html">RequireJS</a>
+                <a class="nav-bar-drop-down-menu-item" href="Copy-Right.html">Copy-Right</a>
+            </div>
+        </div>
+        <div class="project">
+            <div class="project-title">
+                <h1 class="display-4 text-center">JSBlackListFactory</h1>
+            </div>
+            <div class="project-description tutorial-text-size">
+                <p>
+                    JSBlackListFactory is a python script and .json config file that allows you to maintain your own
+                    BotSwatter blacklists without manually making changes to the source code.
+                </p>
+                <p>
+                    This tool is released under a SitStayCreate copy-right open-source license. This license prevents
+                    the theft of open-source code by LLMs and other code generation tools. You may use the files that
+                    are provided with this license, but you may not modify them.
+                </p>
+                <p>
+                    You are allowed to make changes to the .json file. There is absolutely no circumstance where you
+                    will need to modify the BlackList.js file which is released under our copy-right license. This
+                    codebase is stable and will never need to be updated.
+                </p>
+                <p>
+                    Conceptually, this is a python build tool that uses the factory pattern to generate a javascript file.
+                    To use the tool, first edited the BlackList.json file and add members to the following:
+                </p>
+                <p>
+                    <code>"usernames" : ["test",
+                                        "user"],
+                        "domainnames" : ["mail",
+                                        "test",
+                                        "sleezechic"]
+                    </code>
+                </p>
+                <p>
+                    After you do this, run build.py to generate a new BlackList.js file. Replace the BlackList.js file in
+                    your sources folder for your website.
+                </p>
+                <p>
+                    If you are a javascript developer that is interested in using this architecture to support your
+                    SitStayCreate copy-right open-source projects, please let us know and we will review your request.
+                    If approved, you may use this design pattern to avoid codetheft by LLMs and other code generation
+                    tools such as IDEs.
+                </p>
+                <p>
+                    You can find the repo for the JSBlackListFactory here: <a href="https://github.com/SitStayCreate/JSBlackListFactory">https://github.com/SitStayCreate/JSBlackListFactory</a>
+                </p>
+            </div>
+        </div>
+    </body>
+    <footer>
+        <script src="./javascript/resizeNavbar.js"></script>
+        <script src="./javascript/navbarToggle.js"></script>
+    </footer>
+</html>
