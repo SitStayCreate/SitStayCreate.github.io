@@ -1,0 +1,93 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>SSC - Home</title>
+    
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="./css/style.css">
+        <link rel="stylesheet" href="./css/curtain_menu.css">
+    </head>
+    <body>
+        <nav>
+            <ul class="nav-bar" id="list-container">
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-logo" href="/">SitStayCreate</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="BotSwatter.html">BotSwatter</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="FlaskDemo.html">FlaskDemo</a>
+                </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-link" href="RequireJS.html">RequireJS</a>
+                </li>
+            </ul>
+            <ul class="nav-bar" id="button-container">
+                    <li class="nav-bar-list-item">
+                        <canvas id="myCanvas" class="hamburger-button">
+                        </canvas>
+                    </li>
+                <li class="nav-bar-list-item">
+                    <a class="nav-bar-list-logo" href="/">SitStayCreate</a>
+                </li>
+            </ul>
+        </nav>
+        <div id="curtain-menu" class="overlay">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <div class="overlay-content">
+                <a class="nav-bar-drop-down-menu-item" href="BotSwatter.html">BotSwatter</a>
+                <a class="nav-bar-drop-down-menu-item" href="FlaskDemo.html">FlaskDemo</a>
+                <a class="nav-bar-drop-down-menu-item" href="RequireJS.html">RequireJS</a>
+            </div>
+        </div>
+        <div class="project">
+            <div class="project-title">
+                <h1 class="display-4 text-center">BotSwatter example</h1>
+            </div>
+            <div class="project-description tutorial-text-size">
+                <div class="my-3">
+                    <img src="./images/LiveClip/liveclip.png" class="home-card-image img-fluid d-block mx-auto">
+                </div>
+                <p>
+                    We have made an example of the BotSwatter email filter as part of a Python Flask website.
+                    This is a simple website that sends POST requests and displays the results on another
+                    web page.
+                </p>
+                <p>
+                    When a BlackListed email is blocked by BotSwatter, the console will log the following:
+                    "Validated by Joker & Ginz."
+                </p>
+                <p>
+                    To deploy this Flask site on a Linux or MacOS test environment, first navigate to the
+                    containing folder and run "chmod 755 ./install_flask.sh" to enable execute permissions.
+                    Then run "./install_flask.sh" to create a Python virtual environment and install the
+                    Flask package. After this, run "chmod 755 ./start_server.sh" to enable execute permissions
+                    on the ./start_server.sh file. Then run "./start_server.sh" in the console to start
+                    the server. You can press CTRL+C to terminate the server instance. If you need to restart
+                    the server instance, you can run "chmod 755 ./restart_server.sh" and then restart by
+                    running "./restart_server.sh". These tools shell scripts are provided as a convenience for
+                    IT admins unfamiliar with Flask and the WSGI nginx server to get you started. You can just
+                    run the commands enclosed in these files once you are familiar with these tools. Please
+                    note, in order to deploy an nginx site in production, you should use a Junicorn server
+                    instead of an WSGI server for security reasons.
+                </p>
+                <p>
+                    To view the site once it is running, simply navigate to localhost:5000 or 127.0.0.1:5000.
+                    Voila! you now have a working example of how to deploy the BotSwatter email filter in
+                    your website.
+                </p>
+                <p>
+                    You can find the repo for this site at <a href="https://github.com/SitStayCreate/Bot-Swatter-Flask-Site">https://github.com/SitStayCreate/Bot-Swatter-Flask-Site</a>
+                </p>
+            </div>
+        </div>
+    </body>
+    <footer>
+        <script src="./javascript/resizeNavbar.js"></script>
+        <script src="./javascript/navbarToggle.js"></script>
+    </footer>
+</html>
