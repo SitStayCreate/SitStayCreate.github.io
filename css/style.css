@@ -1,4 +1,6 @@
 /* base template */
+
+@import url('https://fonts.cdnfonts.com/css/flexi-ibm-vga-false');
 body
 {
   background-color: #333333;
@@ -7,7 +9,7 @@ body
 
 .project
 {
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', 'Geneva', 'Verdana', 'sans-serif';    
+  font-family: 'Flexi IBM VGA False', monospace;    
 }
 
 .project-title
