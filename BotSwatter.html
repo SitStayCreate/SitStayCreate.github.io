@@ -58,39 +58,91 @@
         </div>
         <div class="project">
             <div class="project-title">
-                <h1 class="display-4 text-center">BotSwatter</h1>
+                <h1 class="display-3 text-center">BotSwatter</h1>
             </div>
             <div class="project-description tutorial-text-size">
                 <p>
-                    BotSwatter is a client-side authentication filter written in javascript. It allows for blacklisting
-                    usernames, email domains, and TLDs. It also verifies TLDs against a whitelist.
+                    BotSwatter is a client-side authentication filter written in javascript.
+                </p>
+                <h1 class="display-4 text-center">Design</h1>
+                <p>
+                    BotSwatter sits between your registration and login pages and your HTTP
+                    server. It uses a four stage filter architecture to stop bots before
+                    they sign into your website. The POST request will not be sent unless
+                    the attempt passes the BotSwatter rules.
+                </p>
+                <h1 class="display-5 text-center">WhiteList</h1>
+                <p>
+                    The first stage of the BotSwatter authentication filter is a TLD
+                    whitelist. We have included a default template to get you started.
+                    This includes all known country code TLDs and special TLDs such
+                    as .onion. If you are in a country that uses a SLD.TLD naming schema,
+                    you can add this to the TLD list and the sign attempts will pass through.
+                    We have included the SLD .co.uk in the default settings as an example
+                    of how to configure SLD.TLD naming schemas.
                 </p>
                 <p>
-                    This tool is released under a SitStayCreate copy-right open-source license. This license prevents
-                    the theft of open-source code by LLMs and other code generation tools. You may use the files that
-                    are provided with this license, but you may not modify them.
+                    The second stage of the BotSwatter authentication filter is a Domain
+                    + TLD whitelist. It also supports Domain.SLD.TLD naming schemas.
+                    In addition to this, it provides the ability to use * as a wildcard
+                    for the end of a domain, for example hotmail.*. This pattern will
+                    match any TLD or SLD.TLD naming schema included in your TLD whitelist.
+                    We have included the 100 most popular email provides in the default
+                    config file.
+                </p>
+                <h1 class="display-5 text-center">BlackList</h1>
+                <p>
+                    The third stage of the BotSwatter authentication filter is a Domain +
+                    TLD blacklist. This works in conjunction with the second stage to block
+                    problem TLDs and SLD.TLDs in the case you are using wildcards for a domain.
+                    For instance, if you allow hotmail.*, but would like to block hotmail.ru
+                    because you are having issues with that domain, you are able to do this
+                    by blacklisting it. Unlike the second stage, it does not support wildcards.
                 </p>
                 <p>
-                    There is a build tool provided with BotSwatter called the JSBlackListFactory tool. You can update
-                    a BlackList.json file and run this tool to rebuild the BlackList.js file. This tool will allow you
-                    to maintain your own blacklists. Once you run this tool, copy the BlackList.js file to your
-                    javascript source folder and restart your server.
+                    The fourth stage of the BotSwatter authentication filter blocks usernames.
+                    It supports the following wildcard formats: *username, username*, and *username*.
+                    In the case of a preceding asterisk, place the entry in the config file under the
+                    *. In the case of a trailing asterisk, place the entry in the config file under
+                    the first letter of the word. We have included in our whitelist the following
+                    patterns: test*, user*, *bot*. You can add users that you have reported to this
+                    blacklist while you are waiting for their accounts to be deleted and remove them
+                    after you confirm their accounts are deleted.
+                </p>
+                <h1 class="display-4 text-center">License details</h1>
+                <p>
+                    This tool is released under a SitStayCreate copy-right open-source license. This 
+                    license prevents the theft of open-source code by LLMs and other code generation tools. 
+                    You may use the files that are provided with this license, but you may not modify them.
+                </p>
+                <h1 class="display-4 text-center">Building the lists</h1>
+                <p>
+                    There is a build tool provided with BotSwatter called the JSWhiteListFactory tool. You 
+                    can update a WhiteList.json file and run this tool to rebuild the requisite files. This 
+                    tool will allow you to maintain your own blacklists. Once you run this tool, copy the 
+                    generated files to your javascript source folder and restart your server.
                 </p>
                 <p>
-                    There is a another, similar tool called the JSWhiteListFactory tool. You can update
-                    a WhiteList.json file and run this tool to rebuild the TLDs.js file. This tool will allow you
-                    to maintain your own whitelists for TLDs. Once you run this tool, copy the TLDs.js file to your
-                    javascript source folder and restart your server.
+                    The same thing is true for blacklisting. There is also a build tool provided with 
+                    BotSwatter called the JSBlackListFactory tool. You can update a BlackList.json file and 
+                    run this tool to rebuild the requisite files. This tool will allow you to maintain your 
+                    own blacklists. Once you run this tool, copy the generated files to your javascript source 
+                    folder and restart your server.
                 </p>
+                <h1 class="display-4 text-center">Deployment</h1>
                 <p>
                     BotSwatter cannot be disabled in browser settings. It works in conjuction with a tool called
                     Require.js that prevents form submission when javascript is disabled. For this to work, you
-                    have to delete your form tags and then add your HTML form elements to the virtual form via the
-                    Require.js file. This tool is released under an Apache 2.0 license and may be included with other
-                    projects.
+                    have to delete your form tags and then add your HTML form elements to the virtual form via 
+                    the Require.js file. This tool is released under an Apache 2.0 license and may be included 
+                    with other projects. The Require.js file is how you integrate the BotSwatter authentication 
+                    filter in your existing websites.
                 </p>
                 <p>
-                    You can find the repo for the BotSwatter authentication filter here: <a href="https://github.com/SitStayCreate/BotSwatter-JavaScript-version">github.com/SitStayCreate/BotSwatter-JavaScript-version</a>
+                    You can find the repo for the BotSwatter authentication filter here: 
+                    <a href="https://github.com/SitStayCreate/BotSwatter-JavaScript-version">
+                        github.com/SitStayCreate/BotSwatter-JavaScript-version
+                    </a>
                 </p>
             </div>
         </div>
