@@ -62,47 +62,61 @@
             </div>
             <div class="project-description tutorial-text-size">
                 <p>
-                    JSBlackListFactory is a python script and .json config file that allows you to maintain your own
-                    BotSwatter blacklists without manually making changes to the source code.
+                    JSBlackListFactory is a python script and .json config file that allows you to maintain your 
+                    own BotSwatter blacklists without manually making changes to the source code.
+                </p>
+                <h1 class="display-4 text-center">Factory Pattern</h1>
+                <p>
+                    JSBlackListFactory implements the factory pattern. It takes a .json config file as input and
+                    generates javascript code from this file. It creates two files as output - BlackListPairs.js
+                    and BlackListUsers.js.
+                </p>
+                <h1 class="display-4 text-center">Updating the blacklist</h1>
+                <p>
+                    To use the tool, first edit the BlackList.json file and add members alphabetically. It 
+                    actually doesn't make a difference if the list is sorted - as long as the member starts 
+                    with the same letter as the key for the json object. After you do this, run build.py to 
+                    generate new files.
+                </p>
+                <h1 class="display-4 text-center">BlackListPairs.js</h1>
+                <p>
+                    BlackListPairs.js contains Domain + TLD and Domain + SLD.TLD entries. Any 
+                    Domain + TLD or Domain + SLD.TLD patterns not listed here will be rejected by BotSwatter.
+                </p>
+                <h1 class="display-4 text-center">BlackListUsers.js</h1>
+                    BlackListUsers.js contains blacklisted usernames. Wildcards are supported for the following
+                    patterns: *username, username*, *username*. Place *username and *username* entries under the
+                    * key in the .json config file. Place username* entries alphabetically as you would for any
+                    other blacklisted entry. We have included the following as examples: user*, test*, *bot*.
+                <p>
+                <h1 class="display-4 text-center">Pushing changes</h1>
+                <p>
+                    Once you have generated these files, copy them to the BlackList folder in the javascript
+                    source files. You may need to restart your server for the changes to propagate.
+                </p>
+                <h1 class="display-4 text-center">License</h1>
+                <p>
+                    This tool is released under a SitStayCreate copy-right open-source license. This license 
+                    prevents the theft of open-source code by LLMs and other code generation tools. You may 
+                    use the files that are provided with this license, but you may not modify them.
                 </p>
                 <p>
-                    This tool is released under a SitStayCreate copy-right open-source license. This license prevents
-                    the theft of open-source code by LLMs and other code generation tools. You may use the files that
-                    are provided with this license, but you may not modify them.
+                    You are allowed to make changes to the .json file. There is absolutely no circumstance 
+                    where you will need to modify the BlackListPairs.js and BlackListUsers.js files which 
+                    are released under our copy-right license. This codebase is stable and will never need 
+                    to be updated.
                 </p>
                 <p>
-                    You are allowed to make changes to the .json file. There is absolutely no circumstance where you
-                    will need to modify the BlackList.js file which is released under our copy-right license. This
-                    codebase is stable and will never need to be updated.
+                    If you are a javascript developer that is interested in using this architecture to support 
+                    your SitStayCreate copy-right open-source projects, please let us know and we will review 
+                    your request. If approved, you may use this design pattern to avoid codetheft by LLMs and 
+                    other code generation tools such as IDEs.
                 </p>
                 <p>
-                    Conceptually, this is a python build tool that uses the factory pattern to generate a javascript file.
-                    To use the tool, first edit the BlackList.json file and add members to the following:
-                </p>
-                <p>
-                    <code>  "usernames" : ["test",
-                                        "user"],
-                                        "domainnames" : ["mail",
-                                        "test",
-                                        "sleezechic"],
-                                        "tlds" : ["ai", 
-                                        "bot", 
-                                        "io", 
-                                        "ru"]
-                    </code>
-                </p>
-                <p>
-                    After you do this, run build.py to generate a new BlackList.js file. Replace the BlackList.js file in
-                    your sources folder for your website.
-                </p>
-                <p>
-                    If you are a javascript developer that is interested in using this architecture to support your
-                    SitStayCreate copy-right open-source projects, please let us know and we will review your request.
-                    If approved, you may use this design pattern to avoid codetheft by LLMs and other code generation
-                    tools such as IDEs.
-                </p>
-                <p>
-                    You can find the repo for the JSBlackListFactory here: <a href="https://github.com/SitStayCreate/JSBlackListFactory">github.com/SitStayCreate/JSBlackListFactory</a>
+                    You can find the repo for the JSBlackListFactory here: 
+                    <a href="https://github.com/SitStayCreate/JSBlackListFactory">
+                        github.com/SitStayCreate/JSBlackListFactory
+                    </a>
                 </p>
             </div>
         </div>
