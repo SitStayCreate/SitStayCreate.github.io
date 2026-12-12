@@ -67,47 +67,70 @@
                 <h1 class="display-4 text-center">Design</h1>
                 <p>
                     BotSwatter sits between your registration and login pages and your HTTP
-                    server. It uses a four stage filter architecture to stop bots before
+                    server. It uses a seven stage filter architecture to stop bots before
                     they sign into your website. The POST request will not be sent unless
                     the attempt passes the BotSwatter rules.
                 </p>
+                <h1 class="display-5 text-center">Email validator</h1>
+                <p>
+                    The first stage of the BotSwatter authentication filter is an email
+                    schema validator. It checks email formatting for username@domain.SLD.TLD
+                    and username@domain.TLD schemas. If the submitted email does not contain
+                    an @ and at least one ., the POST request will not be submitted.
+                </p>
                 <h1 class="display-5 text-center">WhiteList</h1>
                 <p>
-                    The first stage of the BotSwatter authentication filter is a TLD
-                    whitelist. We have included a default template to get you started.
-                    This includes all known country code TLDs and special TLDs such
-                    as .onion. If you are in a country that uses a SLD.TLD naming schema,
-                    you can add this to the TLD list and the sign attempts will pass through.
-                    We have included the SLD .co.uk in the default settings as an example
-                    of how to configure SLD.TLD naming schemas.
+                    The second stage of the BotSwatter authentication filter is an email
+                    whitelist. Emails that are whitelisted here will skip the other filtration
+                    stages and be passed through as POST requests. This stage allows granular
+                    control over registration and sign in attempts so that you can allow
+                    specific email addresses through on an ad hoc basis. This way, even if a TLD
+                    or domain.SLD.TLD or domain.TLD is blocked by the whitelist, you can still
+                    allow specific users to sign in or register.
                 </p>
                 <p>
-                    The second stage of the BotSwatter authentication filter is a Domain
-                    + TLD whitelist. It also supports Domain.SLD.TLD naming schemas.
-                    In addition to this, it provides the ability to use * as a wildcard
-                    for the end of a domain, for example hotmail.*. This pattern will
-                    match any TLD or SLD.TLD naming schema included in your TLD whitelist.
-                    We have included the 100 most popular email provides in the default
-                    config file.
+                    The third stage of the BotSwatter authentication filter is a TLD
+                    whitelist. We have included a default template to get you started.
+                    This includes all known country code TLDs and special TLDs such
+                    as .onion. It also includes the standard .edu, .gov, .com, .org, and .net
+                    TLDs by default. If you are in a country that uses a SLD.TLD naming schema,
+                    you can add this to the TLD list and the sign attempts will pass through
+                    this stage to the following stages. We have included the SLD .co.uk in the 
+                    default settings as an example of how to configure SLD.TLD naming schemas.
+                </p>
+                <p>
+                    The fourth stage of the BotSwatter authentication filter is a domain.TLD 
+                    whitelist. It also supports domain.SLD.TLD naming schemas. In addition to this, 
+                    it provides the ability to use * as a wildcard for the end of a domain, for 
+                    example hotmail.*. This pattern will match any TLD or SLD.TLD naming schema
+                    included in your TLD whitelist. We have included the 100 most popular email 
+                    providers in the default config file.
                 </p>
                 <h1 class="display-5 text-center">BlackList</h1>
                 <p>
-                    The third stage of the BotSwatter authentication filter is a Domain +
-                    TLD blacklist. This works in conjunction with the second stage to block
-                    problem TLDs and SLD.TLDs in the case you are using wildcards for a domain.
-                    For instance, if you allow hotmail.*, but would like to block hotmail.ru
-                    because you are having issues with that domain, you are able to do this
-                    by blacklisting it. Unlike the second stage, it does not support wildcards.
+                    The fifth stage of the BotSwatter authentication filter is a Domain.TLD blacklist. 
+                    This works in conjunction with the second stage to block problem TLDs and SLD.TLDs 
+                    in the case you are using wildcards for a domain. For instance, if you allow 
+                    hotmail.*, but would like to block hotmail.ru because you are having issues with 
+                    that domain, you are able to do this by blacklisting it. 
+                    Unlike the fourth stage, it does not support wildcards.
                 </p>
                 <p>
-                    The fourth stage of the BotSwatter authentication filter blocks usernames.
+                    The sixth stage of the BotSwatter authentication filter blocks usernames.
                     It supports the following wildcard formats: *username, username*, and *username*.
                     In the case of a preceding asterisk, place the entry in the config file under the
                     *. In the case of a trailing asterisk, place the entry in the config file under
                     the first letter of the word. We have included in our whitelist the following
-                    patterns: test*, user*, *bot*. You can add users that you have reported to this
+                    patterns: test*, user*, and *bot*. You can add users that you have reported to this
                     blacklist while you are waiting for their accounts to be deleted and remove them
                     after you confirm their accounts are deleted.
+                </p>
+                <p>
+                    The seventh stage of the BotSwatter authentication filter is an email
+                    blacklist. Emails that are blacklisted here will be discarded instead
+                    of being sent as POST requests. This stage will allow you to block POST requests
+                    from specific problem users instead of blocking a username for every single
+                    email provider.
                 </p>
                 <h1 class="display-4 text-center">License details</h1>
                 <p>
