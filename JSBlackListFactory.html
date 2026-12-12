@@ -68,8 +68,8 @@
                 <h1 class="display-4 text-center">Factory Pattern</h1>
                 <p>
                     JSBlackListFactory implements the factory pattern. It takes a .json config file as input and
-                    generates javascript code from this file. It creates two files as output - BlackListPairs.js
-                    and BlackListUsers.js.
+                    generates javascript code from this file. It creates three files as output - 
+                    BlackListEmails.js, BlackListPairs.js, and BlackListUsers.js.
                 </p>
                 <h1 class="display-4 text-center">Updating the blacklist</h1>
                 <p>
@@ -78,16 +78,23 @@
                     with the same letter as the key for the json object. After you do this, run build.py to 
                     generate new files.
                 </p>
+                <h1 class="display-4 text-center">BlackListEmails.js</h1>
+                <p>
+                    BlackListEmails.js contains email addresses that will be rejected by BotSwatter. Any
+                    email addresses listed here will be rejected regardless of other whitelisting and
+                    blacklisting entries.
+                </p>
                 <h1 class="display-4 text-center">BlackListPairs.js</h1>
                 <p>
-                    BlackListPairs.js contains Domain + TLD and Domain + SLD.TLD entries. Any 
-                    Domain + TLD or Domain + SLD.TLD patterns not listed here will be rejected by BotSwatter.
+                    BlackListPairs.js contains Domain.SLD.TLD and Domain.TLD entries. Any 
+                    Domain.SLD.TLD or Domain.TLD patterns listed here will be rejected by BotSwatter.
                 </p>
                 <h1 class="display-4 text-center">BlackListUsers.js</h1>
                     BlackListUsers.js contains blacklisted usernames. Wildcards are supported for the following
                     patterns: *username, username*, *username*. Place *username and *username* entries under the
                     * key in the .json config file. Place username* entries alphabetically as you would for any
-                    other blacklisted entry. We have included the following as examples: user*, test*, *bot*.
+                    other blacklisted entry. We have included the following as examples: 
+                    user*, test*, and *bot*.
                 <p>
                 <h1 class="display-4 text-center">Pushing changes</h1>
                 <p>
@@ -102,9 +109,8 @@
                 </p>
                 <p>
                     You are allowed to make changes to the .json file. There is absolutely no circumstance 
-                    where you will need to modify the BlackListPairs.js and BlackListUsers.js files which 
-                    are released under our copy-right license. This codebase is stable and will never need 
-                    to be updated.
+                    where you will need to modify the .js files which are released under our copy-right 
+                    license. The build.py file will make these changes for you.
                 </p>
                 <p>
                     If you are a javascript developer that is interested in using this architecture to support 
