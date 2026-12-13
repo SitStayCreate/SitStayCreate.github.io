@@ -65,16 +65,51 @@
                     Require.js is a script that enforces JavaScript policy. It forces web browsers
                     to have JavaScript enabled for form submission to work.
                 </p>
+                <h1 class="display-4 text-center">Purpose</h1>
+                <p>
+                    We developed this script in order to support BotSwatter so that bots cannot sneak passed 
+                    our authentication filter. In our original version of botswatter, we noticed that forms 
+                    could still be submitted by disabling javascript. This allows bots written in python or 
+                    JQuery that run in the web browser console to spam a web application with sign in attempts. 
+                    This technique allows for a botfarm to post disinformation or abusive content from many 
+                    different accounts on social media platforms, for instance, by automating the sign in and 
+                    posting functionality.
+                </p>
+                <h1 class="display-4 text-center">Integration</h1>
+                <p>
+                    You will have to modify this script in order to integrate it with your existing 
+                    applications. First, you must delete the form tags from your HTML pages. The Require.js
+                    script will create a virtual HTML form for you. Next, you must add your input elements
+                    including your submit button to the virtual form. You do this by using the ID for these
+                    elements. There is an already configured version of this file that you can use as a
+                    starter script. Be certain that you are passing the value from the input element that
+                    contains the user's email address to the BotSwatter() function.
+                </p>
+                <p>
+                    Once the Require.js file is configured for your custom sign in or registration page,
+                    you will add a script tag to your HTML header and include the Require.js file.
+                    Please note, you will have add type="module" to the script tag or else it will not
+                    import the dependencies correctly.
+                </p>
+                <h1 class="display-4 text-center">Reference</h1>
+                <p>
+                    Please use the Flask example site as a reference for how to integrate this with your
+                    existing web forms. If you are new to web development or if you are a web developer
+                    with minimal deployment experience setting up a new server, you may run into issues
+                    that are related to your server configuration and how it handles POST requests.
+                    BotSwatter is a client-side tool and runs in the web browser on the client machine.
+                </p>
+                <h1 class="display-4 text-center">Still need help?</h1>
+                <p>
+                    Please reach out to us via our github page. We offer paid for support for integrating
+                    and troubleshooting deployments using BotSwatter.
+                </p>
+                <h1 class="display-4 text-center">Licensing</h1>
                 <p>
                     This script is released under an Apache 2.0 license. You are free to use
                     this code for commercial and non-commercial projects. You can make
                     derivative works and are not required to release the source code as
                     open-source code.
-                </p>
-                <p>
-                    You will have to modify this script in order to integrate it with your
-                    existing web forms. This script is used in conjuction with the BotSwatter
-                    authentication filter and is included in the Python Flask demonstration of this tool.
                 </p>
                 <p>
                     You can find the repo for Require.js at <a href="https://github.com/SitStayCreate/Require-JS">github.com/SitStayCreate/Require-JS</a>
